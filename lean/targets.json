@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cf192c7528a9ba771aa9e746c12b7095b72cb8d239fb657723629fe1e7535b90",
-      "source": {
-        "revision": "f50a3b5fb3734eab585da0679790ed0668d5eb63",
-        "path": "README.md",
-        "sha256": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e",
-        "authors": [
-          "Jeffrey Shallit",
-          "Robert Israel",
-          "Chai Wah Wu"
-        ],
-        "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines two through five, printed exponents and the membership condition.",
-        "prior_credit": "Jeffrey Shallit gave the first twenty entries. Robert Israel added the next two and Chai Wah Wu supplied the remaining forty six entries in the printed table."
-      },
       "reading": {
         "en": {
           "statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nAmong $0\\le n\\le150$, the admissible exponents are exactly\n\n$8, 10, 12, 14, 20, 26, 28, 30, 32, 34$  \n$36, 38, 40, 42, 44, 46, 48, 50, 52, 54$  \n$56, 58, 60, 62, 64, 66, 68, 70, 72, 74$  \n$76, 78, 80, 82, 84, 86, 88, 90, 92, 94$  \n$96, 98, 100, 102, 104, 106, 108, 110, 112, 114$  \n$116, 118, 120, 122, 124, 126, 128, 130, 132$  \n$134, 136, 138, 140, 142, 144, 146, 148, 150$",
@@ -37,7 +23,45 @@
           "title": "二的幂重排成平方数的初始指数表",
           "value": "这个有限分类一直覆盖到原文表格的最后一个指数，既列出可行的指数，也排除其余指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Includes zero and one hundred fifty. The leading zero example does not supply an admissible rearrangement.",
+        "correspondence": {
+          "conclusion": "Membership is equivalent to inclusion in the printed list throughout the given interval.",
+          "correspondence": "The two positive numbers are written in base ten by the same canonical digits function. Neither list has zero padding. Permutation compares all multiplicities independently of the order in which the digits are stored. The root is positive and excluded from all powers of two, including one. The even exponents of two give exactly the powers of four.",
+          "definitions": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+          "hypotheses": "Exponents are nonnegative integers. The root is positive. The excluded powers of two include $2^0=1$. The two decimal expansions must have equal lengths.",
+          "reviewer": "site-review-CEMNKNMJdSfS58vte44m_9UPeGFkmmKzuCq08tN_o5I",
+          "scope": "Includes zero and one hundred fifty. The leading zero example does not supply an admissible rearrangement.",
+          "source_statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nAmong $0\\le n\\le150$, the admissible exponents are exactly\n\n$8, 10, 12, 14, 20, 26, 28, 30, 32, 34$  \n$36, 38, 40, 42, 44, 46, 48, 50, 52, 54$  \n$56, 58, 60, 62, 64, 66, 68, 70, 72, 74$  \n$76, 78, 80, 82, 84, 86, 88, 90, 92, 94$  \n$96, 98, 100, 102, 104, 106, 108, 110, 112, 114$  \n$116, 118, 120, 122, 124, 126, 128, 130, 132$  \n$134, 136, 138, 140, 142, 144, 146, 148, 150$"
+        },
+        "dependencies": "Natural numbers, exponentiation, decimal digits, lists, permutations and divisibility.",
+        "domains": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+        "evidence": {
+          "audit_sha256": "859e102f2b870f0bc299099a44ab43fee9ed1e75fde66579c38ad3f503d275b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "036a70829f982508ac104f668058e01a7f0a8a913bac3efc663d252951e608d1"
+        },
+        "nonvacuity": "Exponent eight admits the root twenty five as shown in the original examples. Even indices are unbounded.",
+        "preparer": "site-publication-f50a3b5fb3734eab585da0679790ed0668d5eb63",
+        "reviewer": "site-review-CEMNKNMJdSfS58vte44m_9UPeGFkmmKzuCq08tN_o5I",
+        "source_sha256": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e",
+        "target_digest": "cf192c7528a9ba771aa9e746c12b7095b72cb8d239fb657723629fe1e7535b90"
+      },
+      "source": {
+        "authors": [
+          "Jeffrey Shallit",
+          "Robert Israel",
+          "Chai Wah Wu"
+        ],
+        "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines two through five, printed exponents and the membership condition.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey Shallit gave the first twenty entries. Robert Israel added the next two and Chai Wah Wu supplied the remaining forty six entries in the printed table.",
+        "revision": "f50a3b5fb3734eab585da0679790ed0668d5eb63",
+        "sha256": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e"
+      },
+      "state": "ready",
+      "target_digest": "cf192c7528a9ba771aa9e746c12b7095b72cb8d239fb657723629fe1e7535b90"
     }
   }
 }
