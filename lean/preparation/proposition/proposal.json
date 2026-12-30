@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Digits of 2^n",
+      "id": "base",
+      "lean_fragment": "Nat.digits 10 (2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "form t^2",
+      "id": "root",
+      "lean_fragment": "∃ t : ℕ, 0 < t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t not a power of 2",
+      "id": "nonpower",
+      "lean_fragment": "¬ ∃ j : ℕ, t = 2 ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t^2",
+      "id": "square",
+      "lean_fragment": "Nat.digits 10 (t ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rearranged with no leading zeros",
+      "id": "digits",
+      "lean_fragment": "List.Perm (Nat.digits 10 (2 ^ n)) (Nat.digits 10 (t ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "8,10,12,14,20,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,",
+      "id": "first",
+      "lean_fragment": "8,10,12,14,20,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,",
+      "id": "middle",
+      "lean_fragment": "62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150",
+      "id": "last",
+      "lean_fragment": "106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "148,150",
+      "id": "limit",
+      "lean_fragment": "n ≤ 150",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "8,10,12,14,20,26",
+      "id": "table",
+      "lean_fragment": "shallitSquare n ↔ n ∈ shallitExponents",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f50a3b5fb3734eab585da0679790ed0668d5eb63",
+  "reading": {
+    "en": {
+      "contribution": "This finite classification specifies both which exponents work and which cannot work, up to the final exponent in the entry.",
+      "credit": "Jeffrey Shallit gave the first twenty entries. Robert Israel added the next two and Chai Wah Wu supplied the remaining forty six entries in the printed table.",
+      "motivation": "The examples show that many exponents work. A complete list also has to account for those that are absent.",
+      "statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nAmong $0\\le n\\le150$, the admissible exponents are exactly\n\n$8, 10, 12, 14, 20, 26, 28, 30, 32, 34$  \n$36, 38, 40, 42, 44, 46, 48, 50, 52, 54$  \n$56, 58, 60, 62, 64, 66, 68, 70, 72, 74$  \n$76, 78, 80, 82, 84, 86, 88, 90, 92, 94$  \n$96, 98, 100, 102, 104, 106, 108, 110, 112, 114$  \n$116, 118, 120, 122, 124, 126, 128, 130, 132$  \n$134, 136, 138, 140, 142, 144, 146, 148, 150$",
+      "title": "Initial exponents for powers of two that rearrange into squares of integers other than powers of two"
+    },
+    "zh": {
+      "contribution": "这个有限分类一直覆盖到原文表格的最后一个指数，既列出可行的指数，也排除其余指数。",
+      "credit": "Jeffrey Shallit 给出了前二十项，Robert Israel 增补了随后两项，Chai Wah Wu 提供了正文表中其余四十六项。",
+      "motivation": "例子能说明许多指数符合条件。要确认表格完整，还需要检查所有缺席的指数。",
+      "statement": "若能将 $2^n$ 的十进制数位重排成 $t^2$，其中 $t$ 是正整数且不是二的幂，就称非负整数 $n$ 合格。每种数字的出现次数保持不变，不允许前导零。\n\n在 $0\\le n\\le150$ 的范围内，合格的指数恰为\n\n$8, 10, 12, 14, 20, 26, 28, 30, 32, 34$  \n$36, 38, 40, 42, 44, 46, 48, 50, 52, 54$  \n$56, 58, 60, 62, 64, 66, 68, 70, 72, 74$  \n$76, 78, 80, 82, 84, 86, 88, 90, 92, 94$  \n$96, 98, 100, 102, 104, 106, 108, 110, 112, 114$  \n$116, 118, 120, 122, 124, 126, 128, 130, 132$  \n$134, 136, 138, 140, 142, 144, 146, 148, 150$",
+      "title": "二的幂重排成平方数的初始指数表"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-210505-372E-ShallitSquareRearrangementTable",
+  "review_scope": {
+    "boundary_cases": "Includes zero and one hundred fifty. The leading zero example does not supply an admissible rearrangement.",
+    "correspondence": {
+      "conclusion": "Membership is equivalent to inclusion in the printed list throughout the given interval.",
+      "correspondence": "The two positive numbers are written in base ten by the same canonical digits function. Neither list has zero padding. Permutation compares all multiplicities independently of the order in which the digits are stored. The root is positive and excluded from all powers of two, including one. The even exponents of two give exactly the powers of four.",
+      "definitions": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+      "hypotheses": "Exponents are nonnegative integers. The root is positive. The excluded powers of two include $2^0=1$. The two decimal expansions must have equal lengths.",
+      "reviewer": "site-review-CEMNKNMJdSfS58vte44m_9UPeGFkmmKzuCq08tN_o5I",
+      "scope": "Includes zero and one hundred fifty. The leading zero example does not supply an admissible rearrangement.",
+      "source_statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nAmong $0\\le n\\le150$, the admissible exponents are exactly\n\n$8, 10, 12, 14, 20, 26, 28, 30, 32, 34$  \n$36, 38, 40, 42, 44, 46, 48, 50, 52, 54$  \n$56, 58, 60, 62, 64, 66, 68, 70, 72, 74$  \n$76, 78, 80, 82, 84, 86, 88, 90, 92, 94$  \n$96, 98, 100, 102, 104, 106, 108, 110, 112, 114$  \n$116, 118, 120, 122, 124, 126, 128, 130, 132$  \n$134, 136, 138, 140, 142, 144, 146, 148, 150$"
+    },
+    "dependencies": "Natural numbers, exponentiation, decimal digits, lists, permutations and divisibility.",
+    "domains": "Natural exponents, positive integer roots, standard decimal expansions and permutations with repetitions.",
+    "nonvacuity": "Exponent eight admits the root twenty five as shown in the original examples. Even indices are unbounded.",
+    "preparer": "site-publication-f50a3b5fb3734eab585da0679790ed0668d5eb63",
+    "reviewer": "site-review-CEMNKNMJdSfS58vte44m_9UPeGFkmmKzuCq08tN_o5I",
+    "source_sha256": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e",
+    "target_digest": "cf192c7528a9ba771aa9e746c12b7095b72cb8d239fb657723629fe1e7535b90"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey Shallit",
+      "Robert Israel",
+      "Chai Wah Wu"
+    ],
+    "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines two through five, printed exponents and the membership condition.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey Shallit gave the first twenty entries. Robert Israel added the next two and Chai Wah Wu supplied the remaining forty six entries in the printed table.",
+    "revision": "f50a3b5fb3734eab585da0679790ed0668d5eb63",
+    "sha256": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e"
+  },
+  "source_digest": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e",
+  "sources": {
+    "README.md": {
+      "sha256": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.List.Perm.Basic\n\ndef shallitSquare (n : ℕ) : Prop :=\n  ∃ t : ℕ, 0 < t ∧ (¬ ∃ j : ℕ, t = 2 ^ j) ∧\n    List.Perm (Nat.digits 10 (2 ^ n)) (Nat.digits 10 (t ^ 2))\n\ndef shallitExponents : List ℕ :=\n  [8,10,12,14,20,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,\n   62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,\n   106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150]\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n ≤ 150 → (shallitSquare n ↔ n ∈ shallitExponents)\n",
+    "state": "preparing",
+    "target_digest": "cf192c7528a9ba771aa9e746c12b7095b72cb8d239fb657723629fe1e7535b90"
+  },
+  "target_id": "proposition"
+}

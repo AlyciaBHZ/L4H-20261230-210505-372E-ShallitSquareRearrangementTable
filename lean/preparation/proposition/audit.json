@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At exponent zero the input is 1, and at exponent eight the input is 256.",
+      "clause": "base",
+      "conclusion": "The left digit list in the proposition directly encodes the source integer.",
+      "definitions": "The left digit list is taken from exactly 2 raised to n, in base ten.",
+      "dependencies": "Nat.digits at base ten is the canonical digit decomposition for the numeral.",
+      "hypotheses": "The fixed base of the power is two and the fixed digit radix is ten.",
+      "nonvacuity": "Every natural exponent yields a positive integer and a defined nonempty list.",
+      "quantifiers": "The exponent n ranges over natural numbers in each of the three targets.",
+      "scope_and_credit": "Line 5 of Shallit’s entry fixes both the power family and decimal convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent eight the eligible root 25 gives the square 625. Zero is excluded.",
+      "clause": "root",
+      "conclusion": "An admitted n supplies one t satisfying all root and digit conditions together.",
+      "definitions": "The quantified t is the positive integer square root of the rearrangement.",
+      "dependencies": "Squares of integers have the same values as squares of their nonnegative magnitudes.",
+      "hypotheses": "The positive-root conjunct rules out zero before the digit comparison.",
+      "nonvacuity": "The explicit root 25 at exponent 8 satisfies the positivity condition.",
+      "quantifiers": "An existential natural t is inside the admission predicate for each n.",
+      "scope_and_credit": "Line 5 concerns the root of the rearranged decimal square in the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial square at exponent zero has root one, the zeroth power of two.",
+      "clause": "nonpower",
+      "conclusion": "For an even exponent the comparison excludes the original square root, which is two raised to half the exponent. All other powers of two are excluded as well.",
+      "definitions": "The negated existential excludes exactly the powers of two, including exponent zero.",
+      "dependencies": "A positive square is a power of two exactly when its positive root is a power of two.",
+      "hypotheses": "The positive-root restriction remains separate from the power-of-two exclusion.",
+      "nonvacuity": "The root 25 lies between 16 and 32 and satisfies the exclusion.",
+      "quantifiers": "Each proposed root t is tested against all natural exponents j.",
+      "scope_and_credit": "Line 5 in the fixed edition explicitly applies the exclusion to t.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent eight and root 25 the power and square are 256 and 625 respectively.",
+      "clause": "square",
+      "conclusion": "An admitted witness supplies a decimal square of the entire rearranged integer.",
+      "definitions": "The Lean exponent 2 on t yields multiplication of the root by itself.",
+      "dependencies": "Both sides use the same radix ten, with the ordinary natural-number power.",
+      "hypotheses": "The positive root is carried by the same existential that requires digit equality.",
+      "nonvacuity": "The right integer is positive and its canonical digits are defined for every eligible root.",
+      "quantifiers": "For each witness t the right digit list is computed from exactly its square.",
+      "scope_and_credit": "Line 5 requires a square; lines 10–11 provide its first source example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent 22 and root 643 the lengths 7 and 6 differ, so the padded example fails this predicate.",
+      "clause": "digits",
+      "conclusion": "A permutation of canonical digits is equivalent to the required unpadded rearrangement.",
+      "definitions": "List.Perm compares lists up to reordering with multiplicities and length preserved.",
+      "dependencies": "Reversing both canonical expansions for Nat.digits does not affect permutation.",
+      "hypotheses": "Each list is Nat.digits of a positive integer, so neither list contains padding.",
+      "nonvacuity": "The digit lists for 256 and 625 match as multisets with no leading zero.",
+      "quantifiers": "The two digit lists are compared for the same n and existentially chosen t.",
+      "scope_and_credit": "Line 5 supplies the unpadded rule and line 8 separately labels the padded variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I checked the first and last witnesses of this block at 8 and 60 as part of all 68 pairs.",
+      "clause": "first",
+      "conclusion": "Membership of each of these printed values makes the right-hand side of the equivalence true.",
+      "definitions": "The literal list block begins at 8 and ends at 60, preserving the printed entries.",
+      "dependencies": "The block is joined to the other two blocks in source order before testing list membership.",
+      "hypotheses": "These entries use exactly the original digit predicate and the inclusive bound at 150.",
+      "nonvacuity": "Each of the 23 entries has a positive nonpower root with matching digit counts.",
+      "quantifiers": "The block supplies 23 fixed natural exponent values tested by the global equivalence.",
+      "scope_and_credit": "Line 2 of the pinned edition supplies this exact segment of the mixed-author table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I checked the first and last witnesses of this block at 62 and 104 as part of all 68 pairs.",
+      "clause": "middle",
+      "conclusion": "Membership of each of these printed values makes the right-hand side of the equivalence true.",
+      "definitions": "The literal list block begins at 62 and ends at 104, preserving the printed entries.",
+      "dependencies": "The block is joined to the other two blocks in source order before testing list membership.",
+      "hypotheses": "These entries use exactly the original digit predicate and the inclusive bound at 150.",
+      "nonvacuity": "Each of the 22 entries has a positive nonpower root with matching digit counts.",
+      "quantifiers": "The block supplies 22 fixed natural exponent values tested by the global equivalence.",
+      "scope_and_credit": "Line 3 of the pinned edition supplies this exact segment of the mixed-author table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I checked the first and last witnesses of this block at 106 and 150 as part of all 68 pairs.",
+      "clause": "last",
+      "conclusion": "Membership of each of these printed values makes the right-hand side of the equivalence true.",
+      "definitions": "The literal list block begins at 106 and ends at 150, preserving the printed entries.",
+      "dependencies": "The block is joined to the other two blocks in source order before testing list membership.",
+      "hypotheses": "These entries use exactly the original digit predicate and the inclusive bound at 150.",
+      "nonvacuity": "Each of the 23 entries has a positive nonpower root with matching digit counts.",
+      "quantifiers": "The block supplies 23 fixed natural exponent values tested by the global equivalence.",
+      "scope_and_credit": "Line 4 of the pinned edition supplies this exact segment of the mixed-author table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last displayed value 150 has the printed witness; 152 lies outside the formal claim.",
+      "clause": "limit",
+      "conclusion": "The proposed equivalence makes a finite assertion on precisely this range.",
+      "definitions": "The bound is on the exponent of two, rather than the root or its decimal length.",
+      "dependencies": "The selected edition prints through 150; its linked table extends the data to 156.",
+      "hypotheses": "The lower bound is automatic from the natural domain and 150 is inclusive.",
+      "nonvacuity": "The range contains both admissible exponents and independently verified exceptions.",
+      "quantifiers": "Every natural n is tested when n is at most 150, including the upper endpoint.",
+      "scope_and_credit": "The terminal entries in line 4 determine the bound of this reconstructed finite classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed pairs cover 8 and 150; direct root searches exclude 0, 22 and the six other missing even indices.",
+      "clause": "table",
+      "conclusion": "Every listed exponent is admitted and every admitted exponent through 150 is listed.",
+      "definitions": "shallitExponents is the literal finite list in the three lines of the source table.",
+      "dependencies": "Odd omissions follow from the modular argument; an exhaustive integer root interval handles each even omission.",
+      "hypotheses": "The same witness predicate is applied whether or not n is a listed member.",
+      "nonvacuity": "All 68 of the printed roots satisfy the exact admission predicate on independent replay.",
+      "quantifiers": "Every natural n through 150 is governed by both directions of the equivalence.",
+      "scope_and_credit": "Lines 2–5 supply the list and membership rule; history and witness blocks credit Shallit, Israel and Wu.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "036a70829f982508ac104f668058e01a7f0a8a913bac3efc663d252951e608d1",
+  "repository": "lean4human/L4H-20261230-210505-372E-ShallitSquareRearrangementTable",
+  "reviewer_operation": "site-review-CEMNKNMJdSfS58vte44m_9UPeGFkmmKzuCq08tN_o5I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lines 2–5 and 10–80. I compared all 68 printed exponent/root pairs against the decimal digit-count predicate. I checked every omitted even exponent through 150 by enumerating the integer roots between the minimum and maximum possible rearrangements. For exponents 0, 2, 4, 6, 16, 18, 22 and 24 the respective inclusive root ranges are 1 alone, 2 alone, 4 to 7, 7 to 8, 189 to 257, 350 to 802, 1018 to 3073 and 3357 to 8818. In each range the sole matching root is two raised to half the exponent, which is excluded. Odd exponents are impossible by line 6. The companion entry lists the same initial exceptions as half-exponents. The extended b-file continues with 152,154,156 beyond the proposal. The exact frozen manuscript and Lean digests matched. Both language versions render and repeat the same target conditions.",
+  "source_digest": "014d7b832f4262593f4e55e6f523c677ca1f68101d6e91632ed79589bb11d41e",
+  "target_id": "proposition"
+}
